@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+@font-face {
+  font-family: "Playpen Sans Arabic";
+  src: url("/fonts/Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playpen Sans Arabic";
+  src: url("/fonts/Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@plugin "daisyui/theme" {
+  name: "nzahyama-light";
+  default: true;
+  --color-base-100: #fffffe;
+  --color-base-200: #f2f4f6;
+  --color-base-300: #e2e8f0;
+  --color-base-content: #0f172a;
+  --color-primary: #7e22ce;
+  --color-primary-content: #ffffff;
+  --color-secondary: #551a6b;
+  --color-secondary-content: #ffffff;
+  --color-accent: #963cb4;
+  --color-accent-content: #ffffff;
+}
+
+@plugin "daisyui/theme" {
+  name: "nzahyama-dark";
+  prefersdark: true;
+  --color-base-100: #0a050a;
+  --color-base-200: #160c18;
+  --color-base-300: #2a1630;
+  --color-base-content: #f2ebf4;
+  --color-primary: #963cb4;
+  --color-primary-content: #f2ebf4;
+  --color-secondary: #551a6b;
+  --color-secondary-content: #f2ebf4;
+  --color-accent: #841daa;
+  --color-accent-content: #f2ebf4;
+}
+
+@theme {
+  /* Échelle typographique */
+  --text-sm: 0.75rem;
+  --text-base: 1rem;
+  --text-xl: 1.333rem;
+  --text-2xl: 1.777rem;
+  --text-3xl: 2.369rem;
+  --text-4xl: 3.158rem;
+  --text-5xl: 4.21rem;
+
+  /* Polices */
+  --font-sans: "Playpen Sans Arabic", system-ui, sans-serif;
+  --font-heading: "Playpen Sans Arabic", system-ui, sans-serif;
+  --font-body: "Playpen Sans Arabic", system-ui, sans-serif;
+
+  /* Graisses */
+  --font-weight-normal: 400;
+  --font-weight-bold: 700;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-normal);
+    font-size: var(--text-base);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-bold);
+  }
+}
+
+@keyframes sandFlow {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-sand-flow {
+  stroke-dasharray: 5 5;
+  animation: sandFlow 1.1s linear infinite;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sand-flow,
+  .animate-gentle-float {
+    animation: none;
+  }
+}
